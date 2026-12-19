@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolutionary Machine Learning for Green-AIoT | IEEE CEC 2027 Special Session</title>
+    <meta name="description" content="Special Session at 2027 IEEE Congress on Evolutionary Computation (IEEE CEC 2027, July 25-28, 2027, Edinburgh, Scotland): Evolutionary Machine Learning for Sustainable and Green Artificial Intelligence of Things (Green-AIoT).">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0B2545',
+                        'navy-dark': '#071930',
+                        'ieee-blue': '#00629B',
+                        'ieee-light': '#E6F2F8',
+                        emerald: {
+                            accent: '#1E7E6C',
+                            light: '#E8F5F2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle academic grid background for hero */
+        .hero-pattern {
+            background-color: #0B2545;
+            background-image: 
+                radial-gradient(at 80% 20%, rgba(0, 98, 155, 0.35) 0px, transparent 50%),
+                radial-gradient(at 20% 80%, rgba(30, 126, 108, 0.25) 0px, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-ieee-blue selection:text-white">
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Session Identifier -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-white font-bold text-sm shadow-sm group-hover:bg-ieee-blue transition-colors">
+                        CEC
+                    </span>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-sm font-bold text-navy tracking-tight">IEEE CEC 2027</span>
+                        <span class="text-[11px] font-medium text-emerald-accent">Green-AIoT Special Session</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#overview" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy rounded-lg hover:bg-slate-100 transition-colors">Overview</a>
+                    <a href="#topics" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy rounded-lg hover:bg-slate-100 transition-colors">Scope &amp; Topics</a>
+                    <a href="#dates" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy rounded-lg hover:bg-slate-100 transition-colors">Important Dates</a>
+                    <a href="#organizers" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy rounded-lg hover:bg-slate-100 transition-colors">Organisers</a>
+                    <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer" class="ml-2 px-4 py-2 text-sm font-semibold text-white bg-ieee-blue hover:bg-navy rounded-lg shadow-sm transition-all">
+                        Submit
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-navy hover:bg-slate-100 focus:outline-none">
+                    <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy hover:bg-slate-100 rounded-lg">Overview</a>
+            <a href="#topics" class="mobile-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy hover:bg-slate-100 rounded-lg">Scope &amp; Topics</a>
+            <a href="#dates" class="mobile-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy hover:bg-slate-100 rounded-lg">Important Dates</a>
+            <a href="#organizers" class="mobile-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy hover:bg-slate-100 rounded-lg">Organisers</a>
+            <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer" class="mobile-link block mt-2 px-3 py-2.5 text-center text-base font-semibold text-white bg-ieee-blue hover:bg-navy rounded-lg">Submit</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="hero-pattern text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 text-center relative z-10">
+            <!-- Conference Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-medium text-slate-100 mb-8 shadow-sm">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>IEEE CEC 2027 &nbsp;|&nbsp; July 25-28, 2027 &nbsp;|&nbsp; Edinburgh, Scotland</span>
+            </div>
+
+            <!-- Main Session Title -->
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white mb-5">
+                Evolutionary Machine Learning for Sustainable and Green Artificial Intelligence of Things (Green-AIoT)
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-emerald-200 font-medium leading-relaxed mb-10">
+                Special Session on Evolutionary Machine Learning &amp; Green-AIoT &bull; 2027 IEEE Congress on Evolutionary Computation
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold text-white bg-ieee-blue hover:bg-[#005282] rounded-xl shadow-lg shadow-black/20 border border-sky-400/30 transition-all hover:-translate-y-0.5">
+                    <span>Submit / Conference Website</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+                <a href="#topics"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold text-white bg-white/10 hover:bg-white/20 rounded-xl border border-white/25 backdrop-blur-sm transition-all hover:-translate-y-0.5">
+                    <span>View Scope &amp; Topics</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <!-- Subtle Bottom Accent Bar -->
+        <div class="h-1 w-full bg-gradient-to-r from-ieee-blue via-emerald-accent to-ieee-blue"></div>
+    </section>
+
+    <!-- Overview & Abstract Section -->
+    <section id="overview" class="py-16 sm:py-24 bg-[#F8FAFC]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-accent">Overview &amp; Scope</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-navy tracking-tight">Session Abstract &amp; Objectives</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl p-7 sm:p-10 border border-slate-200/80 shadow-sm space-y-5 text-slate-600 leading-relaxed text-[15px] sm:text-base">
+                <p>
+                    Artificial Intelligence of Things (AIoT) ecosystems are very popular around the world for applications such as air monitoring, agriculture, healthcare and infrastructure. Continuous high-frequency sensing, wireless data transmission, and deep neural network training/inference create a massive additional carbon footprint, lowering battery life. Achieving truly sustainable, low-power, and resilient AIoT deployments requires rethinking how machine learning models are designed, compressed, and orchestrated across the device-edge-cloud continuum.
+                </p>
+                <p>
+                    Evolutionary Computation (EC) and nature-inspired metaheuristics are uniquely suited to solve these multi-objective design and operational trade-offs, simultaneously minimizing energy consumption, memory footprint, and communication overhead while maintaining high predictive accuracy and adaptability in dynamic environments.
+                </p>
+                <p>
+                    This special session aims to establish an international forum for researchers and practitioners advancing Green-AIoT through evolutionary machine learning, swarm intelligence, and bio-inspired optimization. We welcome original theoretical, algorithmic, and applied contributions demonstrating measurable gains in energy efficiency, resource sustainability, and real-world societal impact.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scope & Topics of Interest Section -->
+    <section id="topics" class="py-16 sm:py-24 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-ieee-blue">Call for Contributions</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-navy tracking-tight">Topics of Interest</h2>
+                <p class="mt-3 text-slate-600 text-[15px]">
+                    Key topics of interest include, but are not limited to:
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Topic 1 -->
+                <div class="group bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:border-ieee-blue/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ieee-light text-ieee-blue font-bold text-sm">01</span>
+                        <h3 class="text-base font-bold text-navy leading-snug">Environmental, Agricultural &amp; Infrastructure Sustainability</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Green AIoT deployments for precision agriculture, smart irrigation and water management, climate and disaster resilience, renewable energy microgrids, and smart waste management.
+                    </p>
+                </div>
+
+                <!-- Topic 2 -->
+                <div class="group bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:border-ieee-blue/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-light text-emerald-accent font-bold text-sm">02</span>
+                        <h3 class="text-base font-bold text-navy leading-snug">Smart Healthcare &amp; Biomedical AIoT Applications</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Sustainable, long-battery-life AIoT solutions for continuous patient monitoring, early disease detection, ambient assisted living, and low-power point-of-care diagnostics.
+                    </p>
+                </div>
+
+                <!-- Topic 3 -->
+                <div class="group bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:border-ieee-blue/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ieee-light text-ieee-blue font-bold text-sm">03</span>
+                        <h3 class="text-base font-bold text-navy leading-snug">Interpretable &amp; Low-Complexity Hybrid Intelligence</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Lightweight neuro-fuzzy systems, evolutionary ensembles, and Explainable AI (XAI) models tailored for resource-constrained clinical decision support and autonomous IoT devices.
+                    </p>
+                </div>
+
+                <!-- Topic 4 -->
+                <div class="group bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:border-ieee-blue/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-light text-emerald-accent font-bold text-sm">04</span>
+                        <h3 class="text-base font-bold text-navy leading-snug">Privacy-Preserving &amp; Carbon-Aware Federated Edge Orchestration</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Dynamic multi-objective scheduling, split computing, and evolutionary client selection for energy-efficient, privacy-preserving federated learning across distributed healthcare and industrial IoT nodes.
+                    </p>
+                </div>
+
+                <!-- Topic 5 -->
+                <div class="group bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:border-ieee-blue/40 hover:bg-white hover:shadow-md transition-all sm:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-white font-bold text-sm">05</span>
+                        <h3 class="text-base font-bold text-navy leading-snug">Low-Complexity Hybrid Intelligence</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Lightweight neuro-fuzzy, evolutionary ensemble, and interpretable ML models for resource-constrained AIoT devices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Dates Section -->
+    <section id="dates" class="py-16 sm:py-24 bg-[#F8FAFC]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-accent">Schedule</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-navy tracking-tight">Important Dates</h2>
+                <p class="mt-3 text-sm text-slate-600 max-w-2xl mx-auto">
+                    Confirmed submission and notification deadlines for IEEE CEC 2027. For full submission guidelines, visit
+                    <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer" class="font-semibold text-ieee-blue underline hover:text-navy">https://ieeecec.org/2027</a>.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="divide-y divide-slate-200">
+                    <!-- Date 1 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-5 sm:p-6 hover:bg-slate-50/70 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-red-600"></span>
+                            <div>
+                                <span class="font-semibold text-navy">Full Paper Submission Deadline</span>
+                                <span class="ml-2 inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-semibold text-xs border border-red-200">No extension will be given</span>
+                            </div>
+                        </div>
+                        <div class="sm:text-right pl-5 sm:pl-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-navy text-white font-semibold text-xs sm:text-sm">Feb 28, 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Date 2 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-5 sm:p-6 hover:bg-slate-50/70 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-ieee-blue"></span>
+                            <span class="font-semibold text-navy">Paper Acceptance Notification</span>
+                        </div>
+                        <div class="sm:text-right pl-5 sm:pl-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-ieee-light text-ieee-blue font-semibold text-xs sm:text-sm">Apr 07, 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Date 3 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-5 sm:p-6 hover:bg-slate-50/70 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-ieee-blue"></span>
+                            <span class="font-semibold text-navy">Final Paper Submission &amp; Early Registration Deadline</span>
+                        </div>
+                        <div class="sm:text-right pl-5 sm:pl-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-ieee-light text-ieee-blue font-semibold text-xs sm:text-sm">May 01, 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Date 4 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-5 sm:p-6 bg-emerald-light/40">
+                        <div class="flex items-center gap-3">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-accent"></span>
+                            <span class="font-bold text-navy">IEEE CEC 2027 Conference</span>
+                        </div>
+                        <div class="sm:text-right pl-5 sm:pl-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-accent text-white font-semibold text-xs sm:text-sm">July 25–28, 2027</span>
+                            <p class="text-xs text-slate-600 mt-1">Edinburgh, Scotland</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-ieee-blue hover:bg-navy rounded-xl shadow-sm transition-all">
+                    <span>Visit IEEE CEC 2027 Website</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Session Organisers Section -->
+    <section id="organizers" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-ieee-blue">Organising Committee</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-navy tracking-tight">Special Session Organisers</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Organizer 1: Dr. Chandan Kumar -->
+                <div class="flex flex-col bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="relative w-24 h-24 mb-3">
+                            <img src="ChandanKumar.jpg" alt="Dr. Chandan Kumar"
+                                 class="w-24 h-24 rounded-full object-cover object-top ring-4 ring-white shadow-md"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-24 h-24 rounded-full bg-navy text-white items-center justify-center font-bold text-2xl ring-4 ring-white shadow-md">
+                                CK
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy leading-tight">Dr. Chandan Kumar</h3>
+                        <span class="inline-block mt-1.5 px-2.5 py-0.5 text-[11px] font-semibold bg-emerald-light text-emerald-accent rounded-md">Organiser &amp; Primary Contact</span>
+                    </div>
+                    <p class="text-xs font-semibold text-ieee-blue mb-3 text-center">
+                        Vellore Institute of Technology (VIT), VIT-AP University, India
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+                        Dr. Chandan Kumar is an Associate Professor at Vellore Institute of Technology (VIT), VIT-AP University, India. His research focuses on Artificial Intelligence, Machine Learning, Internet of Things (IoT) systems, and intelligent optimization frameworks for sustainable real-world applications. He has actively contributed to peer-reviewed publications and interdisciplinary research initiatives bridging edge intelligence and engineering systems.
+                    </p>
+                    <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                        <div class="text-xs text-slate-600 break-all space-y-1">
+                            <div>
+                                <span class="font-semibold text-navy">Email:</span>
+                                <a href="mailto:Chandan.kumar@vitap.ac.in" class="hover:text-ieee-blue underline decoration-slate-300">Chandan.kumar@vitap.ac.in</a>
+                            </div>
+                            <div>
+                                <span class="font-semibold text-navy">Primary Contact:</span>
+                                <a href="mailto:Chandan.jha150286@gmail.com" class="hover:text-ieee-blue underline decoration-slate-300">Chandan.jha150286@gmail.com</a>
+                            </div>
+                        </div>
+                        <a href="https://scholar.google.com/citations?user=7GtHS7QAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 text-xs font-semibold text-navy bg-white hover:bg-navy hover:text-white border border-slate-300 rounded-lg transition-colors">
+                            <span>Google Scholar Profile</span>
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Organizer 2: Dr. Mukesh Prasad -->
+                <div class="flex flex-col bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="relative w-24 h-24 mb-3">
+                            <img src="Mueksh%20Prasad.jpg" alt="Dr. Mukesh Prasad"
+                                 class="w-24 h-24 rounded-full object-cover object-top ring-4 ring-white shadow-md"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-24 h-24 rounded-full bg-ieee-blue text-white items-center justify-center font-bold text-2xl ring-4 ring-white shadow-md">
+                                MP
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy leading-tight">Dr. Mukesh Prasad</h3>
+                        <span class="inline-block mt-1.5 px-2.5 py-0.5 text-[11px] font-semibold bg-slate-200/70 text-slate-700 rounded-md">Organiser</span>
+                    </div>
+                    <p class="text-xs font-semibold text-ieee-blue mb-3 text-center">
+                        School of Computer Science, Faculty of Engineering and IT, University of Technology Sydney (UTS), Australia
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+                        Mukesh Prasad is an associate professor at the School of Computer Science in the Faculty of Engineering and IT at UTS and a subject matter expert for Artificial Intelligence and Machine Learning at Institute of Applied Technology (IAT), NSW, Australia. He is also a core member of the University's world-leading Australian Artificial Intelligence Institute (AAII). He has made substantial contributions to the fields of machine learning, artificial intelligence, data analytics and Natural Language Processing. He is working also in the evolving and increasingly important field of computer vision and internet of things, which promise to pave the way for the evolution of new applications and services in the areas of healthcare, biomedical, agriculture, smart cities, education, marketing, and finance. His research has appeared in numerous prestigious journals, including IEEE/ACM Transactions, and at conferences, and he has published more than 250 research articles.
+                    </p>
+                    <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                        <div class="text-xs text-slate-600 break-all">
+                            <span class="font-semibold text-navy">Email:</span>
+                            <a href="mailto:Mukesh.Prasad@uts.edu.au" class="hover:text-ieee-blue underline decoration-slate-300">Mukesh.Prasad@uts.edu.au</a>
+                        </div>
+                        <a href="https://scholar.google.com/citations?user=0TUoub0AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 text-xs font-semibold text-navy bg-white hover:bg-navy hover:text-white border border-slate-300 rounded-lg transition-colors">
+                            <span>Google Scholar Profile</span>
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Organizer 3: Dr. Omprakash Kaiwartya -->
+                <div class="flex flex-col bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="relative w-24 h-24 mb-3">
+                            <img src="omprakash.jpg" alt="Dr. Omprakash Kaiwartya"
+                                 class="w-24 h-24 rounded-full object-cover object-top ring-4 ring-white shadow-md"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-24 h-24 rounded-full bg-emerald-accent text-white items-center justify-center font-bold text-2xl ring-4 ring-white shadow-md">
+                                OK
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy leading-tight">Dr. Omprakash Kaiwartya</h3>
+                        <span class="inline-block mt-1.5 px-2.5 py-0.5 text-[11px] font-semibold bg-slate-200/70 text-slate-700 rounded-md">Organiser</span>
+                    </div>
+                    <p class="text-xs font-semibold text-ieee-blue mb-3 text-center">
+                        Department of Computer Science, Nottingham Trent University, UK
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+                        Dr Omprakash Kaiwartya is an Associate Professor in Networks and Cybersecurity and PhD Research Coordinator in the Department of Computer Science at Nottingham Trent University, UK. He also serves as Co-Director of the Cyber Security Research Group and leads industry-focused research in future mobility and connected and autonomous vehicles. His research interests include connected and autonomous vehicles, cybersecurity, electric vehicle charging networks, Internet of Things (IoT), drone-enabled networking, and AI-enabled communication systems.
+                    </p>
+                    <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                        <div class="text-xs text-slate-600 break-all">
+                            <span class="font-semibold text-navy">Email:</span>
+                            <a href="mailto:omprakash.kaiwartya@ntu.ac.uk" class="hover:text-ieee-blue underline decoration-slate-300">omprakash.kaiwartya@ntu.ac.uk</a>
+                        </div>
+                        <a href="https://scholar.google.com/citations?user=kSxzIsIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 text-xs font-semibold text-navy bg-white hover:bg-navy hover:text-white border border-slate-300 rounded-lg transition-colors">
+                            <span>Google Scholar Profile</span>
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer class="bg-navy-dark text-slate-300 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div>
+                    <p class="text-sm font-semibold text-white">Primary Contact</p>
+                    <p class="text-sm text-slate-300 mt-1">
+                        Dr. Chandan Kumar &mdash; 
+                        <a href="mailto:Chandan.jha150286@gmail.com" class="text-sky-300 hover:text-white underline decoration-sky-300/40">Chandan.jha150286@gmail.com</a>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-5 text-sm">
+                    <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                        IEEE CEC 2027 Website (https://ieeecec.org/2027)
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-slate-400">
+                &copy; 2027 Special Session Organisers &nbsp;|&nbsp; 2027 IEEE Congress on Evolutionary Computation (IEEE CEC 2027) &mdash; Edinburgh, Scotland
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Vanilla JS for Mobile Navigation Toggle -->
+    <script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const links = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = menu.classList.contains('hidden');
+                menu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            if (btn) {
+                btn.addEventListener('click', toggleMenu);
+            }
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
